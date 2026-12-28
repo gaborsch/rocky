@@ -69,7 +69,8 @@ public class RockstarRepl {
                 ctx.getEnv().getOutput().print("> ");
                 String l = ctx.getEnv().getInput().readLine();
 
-                if (l.equals("exit")) {
+                if (l == null || l.equals("exit")) {
+                    System.out.println("\nGoodbye!");
                     break;
                 }
                 if (l.startsWith("show")) {
