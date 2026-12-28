@@ -9,5 +9,6 @@
 **/*.log
 **/*.bak
 ?.rock*
-
-
+misc.xml
+vcs.xml
+.idea
