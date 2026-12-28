@@ -1,6 +1,8 @@
 package rockstar.statement;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.StringJoiner;
@@ -57,7 +59,7 @@ public class RockstarASTList implements StatementVisitor, ExpressionVisitor {
 	}
 	
 	private StringBuilder nl() {
-		if (!list.isEmpty()) {
+		if (list.length() > 0) {
 			return list.append(System.lineSeparator());
 		}
 		return list;
@@ -207,7 +209,7 @@ public class RockstarASTList implements StatementVisitor, ExpressionVisitor {
 
 	@Override
 	public void visit(ConstantExpression constantExpression) {
-		listValues(List.of(
+		listValues(Arrays.asList(
 				fromText("type", constantExpression.getValue().getType().name()),
 				fromText("value", constantExpression.getValue().toString())));
 	}
@@ -232,7 +234,7 @@ public class RockstarASTList implements StatementVisitor, ExpressionVisitor {
 
 	@Override
 	public void visit(InstanceCheckExpression instanceCheckExpression) {
-		listValues(List.of(
+		listValues(Arrays.asList(
 				fromExpr("object", instanceCheckExpression.getObjectRef()),
 				fromExpr("class", instanceCheckExpression.getClassRef()),
 				fromText("negated", Boolean.toString(instanceCheckExpression.isNegated()))));
@@ -288,11 +290,11 @@ public class RockstarASTList implements StatementVisitor, ExpressionVisitor {
 	@Override
 	public void visit(QualifierExpression qualifierExpression) {
 		if (qualifierExpression.isArrayIndexing()) {
-			listValues(List.of(
+			listValues(Arrays.asList(
 					fromExpr("array", qualifierExpression.getArrayBaseRef()),
 					fromExpr("index", qualifierExpression.getArrayIndexRef())));
 		} else {
-			listValues(List.of(
+			listValues(Arrays.asList(
 					fromExpr("object", qualifierExpression.getObjectRef()),
 					fromExpr("method", qualifierExpression.getMethodRef())));
 		}
@@ -326,7 +328,7 @@ public class RockstarASTList implements StatementVisitor, ExpressionVisitor {
 
 	@Override
 	public void visit(VariableReference variableReference) {
-		listValues(List.of(fromText("name", variableReference.getName())));
+		listValues(Arrays.asList(fromText("name", variableReference.getName())));
 	}
 
 	@Override
@@ -336,13 +338,13 @@ public class RockstarASTList implements StatementVisitor, ExpressionVisitor {
 
 	@Override
 	public void visit(Program program) {
-		list(program, List.of());
+		list(program, Collections.emptyList());
 	}
 
 	@Override
 	public void visit(AliasStatement aliasStatement) {
 		list(aliasStatement,
-				List.of(fromKeywords("old", aliasStatement.keyword), 
+				Arrays.asList(fromKeywords("old", aliasStatement.keyword),
 						fromKeywords("new", aliasStatement.alias)));
 	}
 
@@ -356,53 +358,53 @@ public class RockstarASTList implements StatementVisitor, ExpressionVisitor {
 	@Override
 	public void visit(AssignmentStatement assignmentStatement) {
 		list(assignmentStatement, 
-				List.of(fromExpr("target", assignmentStatement.variableExpression),
+				Arrays.asList(fromExpr("target", assignmentStatement.variableExpression),
 						fromExpr("value", assignmentStatement.valueExpression)));
 	}
 
 	@Override
 	public void visit(BlockEnd blockEnd) {
-		list(blockEnd, List.of());
+		list(blockEnd, Collections.emptyList());
 	}
 
 	@Override
 	public void visit(BreakStatement breakStatement) {
-		list(breakStatement, List.of());
+		list(breakStatement, Collections.emptyList());
 	}
 
 	@Override
 	public void visit(CastStatement castStatement) {
-		list(castStatement, List.of(fromExpr("value", castStatement.expr)));
+		list(castStatement, Arrays.asList(fromExpr("value", castStatement.expr)));
 	}
 
 	@Override
 	public void visit(ClassBlock classBlock) {
 		list(classBlock, 
-				List.of(fromText("class", classBlock.name),
+				Arrays.asList(fromText("class", classBlock.name),
 						fromText("parentClass", classBlock.parentName)));
 	}
 
 	@Override
 	public void visit(ContinueStatement continueStatement) {
-		list(continueStatement,List.of());
+		list(continueStatement, Collections.emptyList());
 	}
 
 	@Override
 	public void visit(DecrementStatement decrementStatement) {
 		list(decrementStatement, 
-				List.of(fromExpr("variable", decrementStatement.variable),
+				Arrays.asList(fromExpr("variable", decrementStatement.variable),
 						fromText("decrementBy", Integer.toString(decrementStatement.count))));
 	}
 
 	@Override
 	public void visit(ElseStatement elseStatement) {
-		list(elseStatement, List.of());
+		list(elseStatement, Collections.emptyList());
 	}
 
 	@Override
 	public void visit(ExpressionStatement expressionStatement) {
 		list(expressionStatement, 
-				List.of(fromExpr("value", expressionStatement.expression)));
+				Arrays.asList(fromExpr("value", expressionStatement.expression)));
 	}
 
 	@Override
@@ -416,13 +418,13 @@ public class RockstarASTList implements StatementVisitor, ExpressionVisitor {
 	@Override
 	public void visit(IfStatement ifStatement) {
 		list(ifStatement, 
-				List.of(fromExpr("condition", ifStatement.getCondition())));
+				Arrays.asList(fromExpr("condition", ifStatement.getCondition())));
 	}
 
 	@Override
 	public void visit(ImportStatement importStatement) {		
 		list(importStatement, 
-				List.of(
+				Arrays.asList(
 					fromKeywords("packagePath", importStatement.path.getPath()),
 					fromKeywords("classNames", importStatement.names)));
 	}
@@ -430,7 +432,7 @@ public class RockstarASTList implements StatementVisitor, ExpressionVisitor {
 	@Override
 	public void visit(IncrementStatement incrementStatement) {
 		list(incrementStatement, 
-				List.of(fromExpr("variable", incrementStatement.variable),
+				Arrays.asList(fromExpr("variable", incrementStatement.variable),
 						fromText("incrementBy", Integer.toString(incrementStatement.count))));
 	}
 
@@ -444,38 +446,38 @@ public class RockstarASTList implements StatementVisitor, ExpressionVisitor {
 
 	@Override
 	public void visit(InvalidStatement invalidStatement) {
-		list(invalidStatement, List.of());
+		list(invalidStatement, Collections.emptyList());
 	}
 
 	@Override
 	public void visit(IterateStatement iterateStatement) {
 		list(iterateStatement, 
-				List.of(
+				Arrays.asList(
 					fromExpr("variable", iterateStatement.asExpr),
 					fromExpr("array", iterateStatement.arrayExpr)));
 	}
 
 	@Override
 	public void visit(JoinStatement joinStatement) {
-		list(joinStatement, List.of(fromExpr("value", joinStatement.expr)));
+		list(joinStatement, Arrays.asList(fromExpr("value", joinStatement.expr)));
 	}
 
 	@Override
 	public void visit(ListenStatement listenStatement) {
 		list(listenStatement, 
-				List.of(fromExpr("variable", listenStatement.variable)));
+				Arrays.asList(fromExpr("variable", listenStatement.variable)));
 	}
 
 	@Override
 	public void visit(PkgDefStatement pkgDefStatement) {
 		list(pkgDefStatement, 
-				List.of(fromKeywords("packagePath", pkgDefStatement.path.getPath())));
+				Arrays.asList(fromKeywords("packagePath", pkgDefStatement.path.getPath())));
 	}
 
 	@Override
 	public void visit(ReturnStatement returnStatement) {
 		list(returnStatement, 
-				List.of(fromExpr("value", returnStatement.expression)));
+				Arrays.asList(fromExpr("value", returnStatement.expression)));
 	}
 
 	@Override
@@ -495,30 +497,30 @@ public class RockstarASTList implements StatementVisitor, ExpressionVisitor {
 	@Override
 	public void visit(SayStatement sayStatement) {
 		list(sayStatement, 
-				List.of(fromExpr("value", sayStatement.expression)));
+				Arrays.asList(fromExpr("value", sayStatement.expression)));
 	}
 
 	@Override
 	public void visit(SplitStatement splitStatement) {
-		list(splitStatement, List.of(fromExpr("value", splitStatement.expr)));
+		list(splitStatement, Arrays.asList(fromExpr("value", splitStatement.expr)));
 	}
 
 	@Override
 	public void visit(StatementError statementError) {
-		list(statementError, List.of());
+		list(statementError, Collections.emptyList());
 	}
 
 	@Override
 	public void visit(TurnStatement turnStatement) {
 		list(turnStatement, 
-				List.of(
+				Arrays.asList(
 					fromExpr("variable", turnStatement.variable),
 					fromText("direction", turnStatement.direction.name())));
 	}
 
 	@Override
 	public void visit(WhileStatement whileStatement) {
-		list(whileStatement, List.of(fromExpr("condition", whileStatement.condition)));
+		list(whileStatement, Arrays.asList(fromExpr("condition", whileStatement.condition)));
 	}
 
 	public StringBuilder list() {
@@ -571,7 +573,7 @@ public class RockstarASTList implements StatementVisitor, ExpressionVisitor {
 	private static List<RoleAndValue> fromExprList(String r, List<? extends Expression> expressions) {
 		AtomicInteger idx = new AtomicInteger();
 		return expressions == null
-				? List.of()
+				? Collections.emptyList()
 				: expressions.stream()
 					.filter(Objects::nonNull)
 					.map(e -> RoleAndValue.expression(r + (idx.incrementAndGet()), e))

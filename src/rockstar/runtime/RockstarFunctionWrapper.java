@@ -11,6 +11,7 @@ import java.lang.reflect.TypeVariable;
 import java.lang.reflect.WildcardType;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -58,7 +59,7 @@ public class RockstarFunctionWrapper {
 					typeList.addAll(extractTypes(t.getComponentType()));
 					return typeList;
 				} else {
-					return List.of((Class<?>) t);
+					return Collections.singletonList((Class<?>) t);
 				}
 			} else if (type instanceof GenericArrayType) {
 				GenericArrayType t = (GenericArrayType) type;

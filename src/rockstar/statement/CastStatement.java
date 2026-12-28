@@ -6,6 +6,7 @@
 package rockstar.statement;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import rockstar.expression.Expression;
@@ -60,7 +61,7 @@ public class CastStatement extends Statement {
         	if (paramExpr instanceof ListExpression) {
             	typeParameters = ((ListExpression)paramExpr).getParameters();
             } else if (paramExpr instanceof VariableReference) {
-            	typeParameters = List.of(paramExpr);
+                typeParameters = Collections.singletonList(paramExpr);
             } else {
 	            Value paramValue = paramExpr.evaluate(ctx);
 				if (paramValue != null  && paramValue.isNumeric()) {
