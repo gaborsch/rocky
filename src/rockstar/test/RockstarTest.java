@@ -161,6 +161,7 @@ public class RockstarTest {
                         System.out.println(debugInfo);
                     }
                 }
+
             } else {
                 if (!isQuiet) {
                     if (!isVerbose) {
@@ -175,7 +176,7 @@ public class RockstarTest {
             }
         }
     }
-    
+
     private void setNumericModeByFilePath(String path) {
     	NumericMode mode = NumericMode.IEEE754;
 		if (path.contains("math-dec64")) {
@@ -188,8 +189,15 @@ public class RockstarTest {
 
 	public static void main(String[] args) {
 		HashMap<String, String> options = new HashMap<>();
-//		options.put("-v", "-v");
+		String path = "programs/tests/";
+		for (String arg : args) {
+			if (arg.startsWith("-")) {
+				options.put(arg, arg);
+			} else {
+				path = arg;
+			}
+		}
 		new RockstarTest(options)
-		.execute("programs/tests/");
+		.execute(path);
 	}
 }

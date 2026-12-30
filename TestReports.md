@@ -1,0 +1,172 @@
+CORRECT tests in programs/tests/fixtures/conditionals
+   [ OK ] truthinessTest.rock                     
+   [ OK ] empty_if.rock                           
+   [ OK ] simpleConditionals.rock                 
+CORRECT tests in programs/tests/fixtures/whitespace
+   [ OK ] no_newline_at_eof.rock                  
+   [ OK ] leading_empty_lines.rock                
+   [ OK ] trailing_empty_lines.rock               
+   [ OK ] leading_blank_lines.rock                
+   [ OK ] trailing_blank_lines.rock               
+   [ OK ] leading_whitespace.rock                 
+   [ OK ] apostrophesIgnored.rock                 
+CORRECT tests in programs/tests/fixtures/constants
+   [ OK ] constants.rock                          
+CORRECT tests in programs/tests/fixtures/io
+   [ OK ] inputTest.rock                          
+   [ OK ] hello_number.rock                       
+   [ OK ] hello_world.rock                        
+   [ OK ] inputTest2.rock                         
+CORRECT tests in programs/tests/fixtures/control-flow
+   [ OK ] nested_loops.rock                       
+   [ OK ] loopControl.rock                        
+   [ OK ] simpleLoops.rock                        
+CORRECT tests in programs/tests/fixtures/Rocky_ext/native
+   [ OK ] method_call.rock                        
+   [ OK ] functional_interface.rock               
+   [ OK ] import.rock                             
+   [ OK ] class_check.rock                        
+   [ OK ] instantiation.rock                      
+   [ OK ] enum.rock                               
+   [ OK ] arraylist.rock                          
+CORRECT tests in programs/tests/fixtures/Rocky_ext/math-bigdecimal
+   [ OK ] operators.rock                          
+   [ OK ] bigdecimal.rock                         
+   [ OK ] rounding_pronouns.rock                  
+CORRECT tests in programs/tests/fixtures/Rocky_ext/math-dec64
+   [ OK ] operators.rock                          
+   [ OK ] rounding_pronouns.rock                  
+CORRECT tests in programs/tests/fixtures/Rocky_ext/aliases
+   [ OK ] define_changing_expr_alias.rock         
+   [ OK ] define_changing_alias.rock              
+   [ OK ] alias_visibility.rock                   
+   [ OK ] define_expr_alias.rock                  
+   [ OK ] define_alias.rock                       
+CORRECT tests in programs/tests/fixtures/Rocky_ext/comments
+   [ OK ] shebang.rock                            
+   [ OK ] hash_comment.rock                       
+   [ OK ] hash_comment_does_not_break_block.rock  
+CORRECT tests in programs/tests/fixtures/Rocky_ext/oop
+   [ OK ] field_visibility.rock                   
+   [ OK ] constructor.rock                        
+   [ OK ] instance_check.rock                     
+   [ OK ] parent_constructor.rock                 
+   [ OK ] parent_ref.rock                         
+   [ OK ] instantiation.rock                      
+   [ OK ] class_declaration.rock                  
+   [ OK ] method.rock                             
+   [ OK ] abstract_method.rock                    
+   [ OK ] field_declaration.rock                  
+   [ OK ] method_override.rock                    
+   [ OK ] self_reference.rock                     
+   [ OK ] parameterless_method.rock               
+RUNTIME_ERROR tests in programs/tests/fixtures/Rocky_ext/oop/runtime-errors
+   [ OK ] field_access_outside.rock               
+   [ OK ] undefined_method.rock                   
+   [ OK ] undefined_method_from_object.rock       
+   [ OK ] abstract_instantiation.rock             
+CORRECT tests in programs/tests/fixtures/Rocky_ext/array_ext
+   [ OK ] array_functions.rock                    
+   [ OK ] assoc_array_all.rock                    
+   [ OK ] array_slicing.rock                      
+   [ OK ] while_alike_for.rock                    
+   [ OK ] while_alike.rock                        
+CORRECT tests in programs/tests/fixtures/operators
+   [ OK ] orderingComparison.rock                 
+   [ OK ] notTest.rock                            
+   [ OK ] multiplicationOperator.rock             
+   [ OK ] andTest.rock                            
+   [ OK ] booleans.rock                           
+   [ OK ] incrementAndDecrement.rock              
+   [ OK ] addOperator.rock                        
+   [ OK ] orNorTest.rock                          
+   [ OK ] list_expressions_arithmetic.rock        
+   [ OK ] divisionOperator.rock                   
+   [ OK ] subtractOperator.rock                   
+CORRECT tests in programs/tests/fixtures/math
+   [ OK ] operators.rock                          
+   [ OK ] operator_precedence.rock                
+   [ OK ] operator_aliases.rock                   
+   [ OK ] rounding_pronouns.rock                  
+   [ OK ] rounding.rock                           
+CORRECT tests in programs/tests/fixtures/stacks
+   [ OK ] string_stacks.rock                      
+   [ OK ] push.rock                               
+   [ OK ] pop.rock                                
+CORRECT tests in programs/tests/fixtures/variables
+   [ OK ] umlauts.rock                            
+   [ OK ] writeGlobal.rock                        
+   [ OK ] poeticStrings.rock                      
+   [ OK ] simple_variables.rock                   
+   [ OK ] pronouns.rock                           
+   [ OK ] globalVariables.rock                    
+   [ OK ] proper_variables.rock                   
+   [ OK ] simple_pronouns.rock                    
+   [ OK ] common_variables.rock                   
+CORRECT tests in programs/tests/fixtures/comments
+   [ OK ] simple_comment.rock                     
+   [ OK ] dots.rock                               
+   [ OK ] simpleComments.rock                     
+   [ OK ] complex_comments.rock                   
+CORRECT tests in programs/tests/fixtures/assignment
+   [ OK ] lets.rock                               
+   [ OK ] compound_assignments.rock               
+   [ OK ] equal_sign.rock                         
+CORRECT tests in programs/tests/fixtures/types
+   [ OK ] parsing.rock                            
+CORRECT tests in programs/tests/fixtures/literals
+   [ OK ] poeticLiteralsWithHyphen.rock           
+   [ OK ] poeticNumbers.rock                      
+   [ OK ] literalAliases.rock                     
+   [ OK ] poeticLiterals.rock                     
+   [ OK ] literalstrings.rock                     
+CORRECT tests in programs/tests/fixtures/examples
+   [ OK ] hello-world.rock                        
+   [ OK ] 99_beers.rock                           
+   [ OK ] fizzbuzz-minimalist.rock                
+   [ OK ] factorial.rock                          
+   [ OK ] fibonacci.rock                          
+   [ OK ] fizzbuzz-idiomatic.rock                 
+CORRECT tests in programs/tests/fixtures/functions
+   [ OK ] aliases_for_takes.rock                  
+   [ OK ] functionCalls.rock                      
+   [ OK ] simpleFunctions.rock                    
+   [ OK ] array_arguments.rock                    
+   [ OK ] recursion.rock                          
+   [ OK ] nested_functions.rock                   
+   [ OK ] nested_function_scopes.rock             
+CORRECT tests in programs/tests/fixtures/arrays
+   [ OK ] array_functions.rock                    
+   [ OK ] hash.rock                               
+   [ OK ] array_size_subtraction.rock             
+   [ OK ] join.rock                               
+   [ OK ] split.rock                              
+   [ OK ] split_delimiters.rock                   
+   [ OK ] arrayalike.rock                         
+   [ OK ] nested_array.rock                       
+   [ OK ] arrays.rock                             
+   [ OK ] split_delimiters_more.rock              
+   [ OK ] array_size_addition.rock                
+CORRECT tests in programs/tests/fixtures/equality
+   [ OK ] null.rock                               
+   [ OK ] numbers.rock                            
+   [ OK ] booleans.rock                           
+   [ OK ] equalityComparison.rock                 
+   [ OK ] nothing.rock                            
+   [ OK ] mysterious.rock                         
+   [ OK ] negation.rock                           
+   [ OK ] strings.rock                            
+PARSE_ERROR tests in programs/tests/failures
+   [ OK ] reserved_definitely_maybe.rock          
+   [ OK ] invalid_comments.rock                   
+   [ OK ] reserved_maybe.rock                     
+
+============================================================
+Test results for programs/tests/:
+============================================================
+All tests:    136
+Failed tests: 0
+Passed tests: 136
+Pass ratio:   100.00%
+============================================================
+
